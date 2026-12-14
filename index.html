@@ -248,7 +248,7 @@ const nm=document.getElementById('rname'),msg=document.getElementById('rmsg'),co
 nm.value=ls('madarij-name')||'';nm.addEventListener('input',()=>ls('madarij-name',nm.value.trim()));
 let B={},pick=null,busy=false;
 const say=(t,err)=>{msg.textContent=t;msg.className='rmsg'+(err?' err':'')};
-const lab=id=>{const [d,t]=id.split('T');return DN[RD.indexOf(d)]+' '+AR(+d.slice(8))+' آذار، الساعة '+tl(t)};
+const lab=id=>{const [d,t]=id.split('T');return DN[RD.indexOf(d)]+' '+AR(+d.slice(8))+' آذار، الساعة '+tl(t)+' مساءً'};
 function draw(){
  let h='<div></div>'+RD.map((d,i)=>'<div class="h">'+DN[i]+'<small>'+AR(+d.slice(8))+' آذار</small></div>').join('');
  for(const t of TIMES){h+='<div class="tm">'+tl(t)+'</div>';for(const d of RD){const id=d+'T'+t,b=B[id];
