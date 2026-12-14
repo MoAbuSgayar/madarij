@@ -101,6 +101,8 @@ details.day summary::-webkit-details-marker{display:none}
 <button role="tab" id="t-plan" aria-selected="true" aria-controls="plan">الخطة اليومية</button>
 <button role="tab" id="t-exam" aria-selected="false" aria-controls="exam">الامتحانات</button>
 <button role="tab" id="t-mat" aria-selected="false" aria-controls="mat">المقرّرات</button>
+<button role="tab" id="t-reg" aria-selected="false" aria-controls="reg">التسجيل لامتحان التلاوة</button>
+<button role="tab" id="t-th" aria-selected="false" aria-controls="th">الامتحان النظري</button>
 </nav>
 <section id="plan" class="sec" role="tabpanel" aria-labelledby="t-plan">
 <p class="note">مقرّر واحد في كل يوم، والجمعة يوم راحة. صفحات «النور المبين» على طبعة دار أفنان (٩٦ صفحة). علّم كل مهمة تنهيها، ويُحفظ تقدّمك على هذا الجهاز.</p>
@@ -124,6 +126,35 @@ details.day summary::-webkit-details-marker{display:none}
 .mt h3{margin:0 0 2px;font:700 18px/1.45 'Aref Ruqaa',Amiri,serif}.mt .by{color:var(--soft);font-size:15px}
 .mt .w{display:inline-block;margin-top:8px;font-size:13px;border-radius:10px;padding:1px 10px;background:#f1e6da;color:var(--cut)}
 </style>
+<style>
+.regbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.regbox label{display:block;font-size:15px;color:var(--soft);margin-bottom:4px}
+.regbox input{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:6px 12px;background:#fff;color:var(--ink);font-size:17px}
+.rmsg{min-height:24px;font-size:15px;margin:8px 0 0;color:var(--grt)}.rmsg.err{color:#b3261e}
+.slots{display:grid;grid-template-columns:52px repeat(4,minmax(0,1fr));gap:4px;font-size:14px}
+.slots .h{text-align:center;font-weight:700;padding:4px 0;line-height:1.3}.slots .h small{display:block;font-weight:400;color:var(--soft);font-size:12px}
+.slots .tm{display:flex;align-items:center;justify-content:center;color:var(--soft);font-size:13px}
+.sl{min-height:48px;border-radius:9px;border:1px dashed #d7bfa6;background:#fff;color:var(--cut);font:inherit;font-size:13px;cursor:pointer;padding:2px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sl.tk{border:1px solid var(--line);background:#f1e6da;color:var(--ink);cursor:default}
+.sl.me{border:2px solid var(--gr2);background:#dcefe3;color:var(--ink);cursor:pointer}
+.sl.pick{border:2px solid var(--cu);background:#f8e6d4}
+.sl:disabled{opacity:.55}
+.confirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.confirm button{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.confirm .go{background:var(--gr2);border-color:var(--gr2);color:#fff;font-weight:700}
+.closed{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 18px;text-align:center;font:700 21px/1.5 'Aref Ruqaa',Amiri,serif;color:var(--soft)}
+</style>
+<section id="reg" class="sec" role="tabpanel" aria-labelledby="t-reg" hidden>
+<h2>التسجيل لامتحان التلاوة</h2>
+<p class="note">لكل طالب خانة واحدة مدّتها ربع ساعة. اكتب اسمك، ثم اختر خانة فارغة وأكّد. يمكنك إلغاء موعدك من الجهاز نفسه بلمسه.</p>
+<div class="regbox"><label for="rname">الاسم الكامل</label><input id="rname" autocomplete="name" maxlength="40" placeholder="اكتب اسمك هنا"><p class="rmsg" id="rmsg" aria-live="polite"></p><div id="rconf"></div></div>
+<div class="slots" id="slots"></div>
+</section>
+<section id="th" class="sec" role="tabpanel" aria-labelledby="t-th" hidden>
+<h2>الامتحان النظري</h2>
+<div class="closed">لم يُفتح الامتحان بعد</div>
+<p class="note" style="text-align:center;margin-top:10px">موعده السبت ١٣ آذار ٢٠٢٧</p>
+</section>
 <section id="mat" class="sec" role="tabpanel" aria-labelledby="t-mat" hidden>
 <h2>المقرّرات</h2>
 <div id="mats"></div>
@@ -202,6 +233,56 @@ document.body.addEventListener('change',e=>{const id=e.target.dataset&&e.target.
 const tabs=[...document.querySelectorAll('[role=tab]')];
 tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(o=>{o.setAttribute('aria-selected',o===b);document.getElementById(o.getAttribute('aria-controls')).hidden=o!==b})}));
 renderEx();all();
+}
+
+{
+const API='';
+const RD=['2027-03-14','2027-03-15','2027-03-16','2027-03-17'];
+const TIMES=[];for(let h=7;h<10;h++)for(let m=0;m<60;m+=15)TIMES.push(String(h).padStart(2,'0')+':'+String(m).padStart(2,'0'));
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const DN=['الأحد','الإثنين','الثلاثاء','الأربعاء'];
+const tl=t=>{const [h,m]=t.split(':');return AR(+h)+':'+AR(m)};
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+let tok=ls('madarij-tok');if(!tok){tok=Math.random().toString(36).slice(2)+Date.now().toString(36);ls('madarij-tok',tok)}
+const nm=document.getElementById('rname'),msg=document.getElementById('rmsg'),conf=document.getElementById('rconf'),box=document.getElementById('slots');
+nm.value=ls('madarij-name')||'';nm.addEventListener('input',()=>ls('madarij-name',nm.value.trim()));
+let B={},pick=null,busy=false;
+const say=(t,err)=>{msg.textContent=t;msg.className='rmsg'+(err?' err':'')};
+const lab=id=>{const [d,t]=id.split('T');return DN[RD.indexOf(d)]+' '+AR(+d.slice(8))+' آذار، الساعة '+tl(t)};
+function draw(){
+ let h='<div></div>'+RD.map((d,i)=>'<div class="h">'+DN[i]+'<small>'+AR(+d.slice(8))+' آذار</small></div>').join('');
+ for(const t of TIMES){h+='<div class="tm">'+tl(t)+'</div>';for(const d of RD){const id=d+'T'+t,b=B[id];
+  if(b&&b.mine)h+='<button class="sl me" data-id="'+id+'" aria-label="موعدك: '+lab(id)+'، المس للإلغاء">'+esc(b.name)+'</button>';
+  else if(b)h+='<button class="sl tk" disabled aria-label="محجوز: '+lab(id)+'">'+esc(b.name)+'</button>';
+  else h+='<button class="sl'+(pick===id?' pick':'')+'" data-id="'+id+'"'+(API?'':' disabled')+' aria-label="فارغ: '+lab(id)+'">'+(pick===id?'✓':'فارغ')+'</button>'}}
+ box.innerHTML=h;
+ const mine=Object.keys(B).find(k=>B[k].mine);
+ if(pick&&B[pick]&&B[pick].mine)conf.innerHTML='<div class="confirm"><span>إلغاء موعدك: '+lab(pick)+'؟</span><button class="go" data-a="cancel">نعم، ألغِه</button><button data-a="x">تراجع</button></div>';
+ else if(pick)conf.innerHTML='<div class="confirm"><span>'+lab(pick)+'</span><button class="go" data-a="book">تأكيد الحجز</button><button data-a="x">تراجع</button></div>';
+ else conf.innerHTML='';
+ if(!API)say('سيُفتح التسجيل قريبًا إن شاء الله.',true);
+ else if(!pick&&mine)say('موعدك: '+lab(mine));
+}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+async function load(){if(!API){draw();return}
+ try{const r=await fetch(API+'?token='+encodeURIComponent(tok));const j=await r.json();B={};for(const x of j.bookings)B[x.slot]={name:x.name,mine:x.mine};draw()}
+ catch(e){say('تعذّر تحميل المواعيد. تحقّق من الاتصال ثم أعد فتح الصفحة.',true);draw()}}
+async function send(action){if(busy)return;busy=true;
+ const name=nm.value.trim();
+ if(action==='book'&&name.length<3){say('اكتب اسمك الكامل أولًا.',true);nm.focus();busy=false;return}
+ say('جارٍ الحفظ…');
+ try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,slot:pick,name,token:tok})});const j=await r.json();
+  pick=null;B={};for(const x of j.bookings)B[x.slot]={name:x.name,mine:x.mine};draw();
+  if(j.error==='taken')say('سبقك أحد إلى هذه الخانة، اختر غيرها.',true);
+  else if(j.error==='has')say('لك موعد محجوز؛ ألغِه أولًا إن أردت تغييره.',true);
+  else if(j.error)say('لم يُحفظ الطلب، حاول مرة أخرى.',true);
+  else say(action==='book'?'تمّ الحجز، بارك الله فيك.':'أُلغي موعدك.')}
+ catch(e){say('تعذّر الاتصال، حاول مرة أخرى.',true)}
+ busy=false}
+box.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b||b.disabled)return;pick=pick===b.dataset.id?null:b.dataset.id;say('');draw()});
+conf.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;if(a==='x'){pick=null;say('');draw()}else send(a)});
+document.getElementById('t-reg').addEventListener('click',load);
+draw();
 }
 </script>
 </body>
