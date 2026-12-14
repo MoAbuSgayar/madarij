@@ -146,7 +146,7 @@ details.day summary::-webkit-details-marker{display:none}
 </style>
 <section id="reg" class="sec" role="tabpanel" aria-labelledby="t-reg" hidden>
 <h2>التسجيل لامتحان التلاوة</h2>
-<p class="note">لكل طالب خانة واحدة مدّتها ربع ساعة. اكتب اسمك، ثم اختر خانة فارغة وأكّد. يمكنك إلغاء موعدك من الجهاز نفسه بلمسه.</p>
+<p class="note">الأوقات مساءً، من السابعة إلى العاشرة. لكل طالب خانة واحدة مدّتها ربع ساعة. اكتب اسمك، ثم اختر خانة فارغة وأكّد. يمكنك إلغاء موعدك من الجهاز نفسه بلمسه.</p>
 <div class="regbox"><label for="rname">الاسم الكامل</label><input id="rname" autocomplete="name" maxlength="40" placeholder="اكتب اسمك هنا"><p class="rmsg" id="rmsg" aria-live="polite"></p><div id="rconf"></div></div>
 <div class="slots" id="slots"></div>
 </section>
@@ -236,7 +236,7 @@ renderEx();all();
 }
 
 {
-const API='';
+const API='https://script.google.com/macros/s/AKfycbx4BNkIPZgRiTcZFG6TUyuxHZED21bjx0zsbc6tognwbrqibf0TibznFCPljJT9_4os/exec';
 const RD=['2027-03-14','2027-03-15','2027-03-16','2027-03-17'];
 const TIMES=[];for(let h=7;h<10;h++)for(let m=0;m<60;m+=15)TIMES.push(String(h).padStart(2,'0')+':'+String(m).padStart(2,'0'));
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
