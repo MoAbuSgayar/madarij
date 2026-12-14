@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>المرحلة التمهيدية — مدارج التلاوة</title>
 <meta name="claude:search" content="دليل تفاعلي للطلاب في المرحلة التمهيدية لبرنامج قرآني: رزنامة شهرية ملوّنة وجدول يومي لأربعة أسابيع بمقرّر واحد كل يوم، يعلّم فيه الطالب ما أنجزه ويرى تقدّمه، مع مواعيد الامتحان النظري وامتحان التلاوة. تصميم داكن دافئ بألوان نحاسية وخضراء وخطوط عربية تقليدية، يشبه تطبيق متابعة خطة دراسية.">
-<meta name="theme-color" content="#1c120e">
+<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Gulzar&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#1c120e;--card:#261812;--line:#3d2a20;--ink:#f3e3cc;--soft:#cdb9a2;--cu:#e3a56e;--gr:#7dbb98;--gr2:#2f5e47}
+:root{color-scheme:light;--bg:#ffffff;--card:#fbf7f2;--line:#eadccd;--ink:#2a1a12;--soft:#6f5a4b;--cu:#e3a56e;--gr:#7dbb98;--gr2:#2f7a55;--cut:#a65a22;--grt:#2c7650}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Amiri,'Times New Roman',serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
 h2{font:700 25px/1.3 'Aref Ruqaa',Amiri,serif;margin:0 0 12px;color:var(--ink)}
@@ -21,17 +21,16 @@ button,input{font:inherit}
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<meta name="theme-color" content="#1c120e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="مدارج التلاوة">
 </head>
 <body>
 <style>
-.top{background:radial-gradient(120% 90% at 50% 0%,#4a2a18 0%,var(--bg) 70%);padding:28px 16px 22px;text-align:center}
+.top{background:radial-gradient(120% 90% at 50% 0%,#f6e3cf 0%,var(--bg) 72%);padding:28px 16px 22px;text-align:center}
 .brand{display:flex;justify-content:center;align-items:center;gap:6px}
 .brand img{height:96px;width:auto}
 .brand b{font:400 30px/1.15 Gulzar,serif;display:block;text-align:start}
-.brand .t1{color:var(--gr);padding-inline-start:.6em}.brand .t2{color:var(--cu);padding-inline-start:.2em}
+.brand .t1{color:var(--grt);padding-inline-start:.6em}.brand .t2{color:var(--cut);padding-inline-start:.2em}
 .top p{margin:10px 0 0;color:var(--soft);font-size:16px}
 .top h1{font:700 22px/1.3 'Aref Ruqaa',Amiri,serif;margin:14px 0 0;color:var(--ink)}
 </style>
@@ -45,7 +44,7 @@ button,input{font:inherit}
 .today{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:-6px}
 .today .k{color:var(--soft);font-size:15px}
 .today .big{font:700 24px/1.3 'Aref Ruqaa',Amiri,serif;margin:2px 0 10px}
-.bar{height:10px;border-radius:6px;background:#3a271d;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gr),var(--cu));width:0}
+.bar{height:10px;border-radius:6px;background:#f1e6da;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gr),var(--cu));width:0}
 .prog{display:flex;justify-content:space-between;font-size:15px;color:var(--soft);margin-top:6px}
 </style>
 <section class="today" id="today" aria-live="polite"></section>
@@ -58,8 +57,8 @@ button,input{font:inherit}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 .grid .wd{font-size:12px;color:var(--soft);padding:2px 0}
 .c{aspect-ratio:1;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--soft);font:inherit;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;cursor:default}
-.c.s{cursor:pointer;color:var(--ink);background:#30201a}.c.s i{width:8px;height:8px;border-radius:4px}
-.c.ok{background:#20372b}.c.ok i{outline:2px solid #dff2e7}
+.c.s{cursor:pointer;color:var(--ink);background:#f6ede3}.c.s i{width:8px;height:8px;border-radius:4px}
+.c.ok{background:#dcefe3}.c.ok i{outline:2px solid #fff}
 .c.ex{background:var(--cu);color:#24150c;font-weight:700;cursor:pointer}
 .c.tdy{border-color:var(--ink)}.c.sel{border-color:var(--cu);box-shadow:0 0 0 2px var(--cu) inset}
 .lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;color:var(--soft)}
@@ -67,7 +66,7 @@ button,input{font:inherit}
 .sel-d{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
 .sel-d .k{font-size:14px;color:var(--soft)}
 .sel-d .task{border:0;padding:6px 0 0}
-.sel-d a{color:var(--cu)}
+.sel-d a{color:var(--cut)}
 </style>
 <section class="cal" aria-label="رزنامة المرحلة">
 <div class="ch"><button id="mPrev" aria-label="الشهر السابق">›</button><b id="mName"></b><button id="mNext" aria-label="الشهر التالي">‹</button></div>
@@ -81,21 +80,21 @@ button,input{font:inherit}
 .tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--cu);border-color:var(--cu);color:#24150c;font-weight:700}
 .wk{margin-bottom:22px}
-.wk h3{font:700 19px/1.4 'Aref Ruqaa',Amiri,serif;margin:0 0 8px;color:var(--cu)}
+.wk h3{font:700 19px/1.4 'Aref Ruqaa',Amiri,serif;margin:0 0 8px;color:var(--cut)}
 details.day{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
-details.day[open]{border-color:#5a3d2b}
+details.day[open]{border-color:#d7bfa6}
 details.day summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 14px;cursor:pointer}
 details.day summary::-webkit-details-marker{display:none}
 .dn{flex:1}.dn b{display:block;font-size:17px}.dn span{font-size:14px;color:var(--soft)}
-.pill{font-size:13px;border-radius:12px;padding:2px 10px;background:#3a271d;color:var(--soft);white-space:nowrap}
-.pill.done{background:var(--gr2);color:#dff2e7}.is-today{border-color:var(--cu)!important}
+.pill{font-size:13px;border-radius:12px;padding:2px 10px;background:#f1e6da;color:var(--soft);white-space:nowrap}
+.pill.done{background:var(--gr2);color:#fff}.is-today{border-color:var(--cu)!important}
 .tasks{padding:0 14px 10px}
 .task{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
 .task input{width:24px;height:24px;margin-top:4px;accent-color:var(--gr);flex:none}
 .task label{flex:1;cursor:pointer}.task small{display:block;color:var(--soft);font-size:14px}
-.task.ok label{color:var(--soft);text-decoration:line-through;text-decoration-color:#6d5a4a}
+.task.ok label{color:var(--soft);text-decoration:line-through;text-decoration-color:#b9a593}
 .tag{display:inline-block;font-size:12px;border-radius:8px;padding:0 8px;margin-inline-end:6px;vertical-align:2px}
-.tag.l{background:#3b2a1d;color:var(--cu)}.tag.b{background:#1f3a2d;color:var(--gr)}.tag.r{background:#33302a;color:var(--soft)}
+.tag.l{background:#f8e6d4;color:var(--cut)}.tag.b{background:#e0f1e7;color:var(--grt)}.tag.r{background:#efe9e2;color:var(--soft)}
 .note{font-size:13px;color:var(--soft);margin:6px 0 14px}
 </style>
 <nav class="tabs" role="tablist">
@@ -110,9 +109,9 @@ details.day summary::-webkit-details-marker{display:none}
 <style>
 .ex{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px;display:flex;gap:14px;align-items:center}
 .ex .d{flex:none;width:76px;text-align:center;border-inline-end:1px solid var(--line);padding-inline-end:12px}
-.ex .d b{display:block;font-size:30px;line-height:1.1;color:var(--cu)}.ex .d span{font-size:14px;color:var(--soft)}
+.ex .d b{display:block;font-size:30px;line-height:1.1;color:var(--cut)}.ex .d span{font-size:14px;color:var(--soft)}
 .ex h3{margin:0;font:700 19px/1.4 'Aref Ruqaa',Amiri,serif}.ex p{margin:2px 0 0;color:var(--soft);font-size:15px}
-.cd{color:var(--gr);font-weight:700}
+.cd{color:var(--grt);font-weight:700}
 </style>
 <section id="exam" class="sec" role="tabpanel" aria-labelledby="t-exam" hidden>
 <h2>امتحانات القبول</h2>
@@ -123,7 +122,7 @@ details.day summary::-webkit-details-marker{display:none}
 <style>
 .mt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px}
 .mt h3{margin:0 0 2px;font:700 18px/1.45 'Aref Ruqaa',Amiri,serif}.mt .by{color:var(--soft);font-size:15px}
-.mt .w{display:inline-block;margin-top:8px;font-size:13px;border-radius:10px;padding:1px 10px;background:#3a271d;color:var(--cu)}
+.mt .w{display:inline-block;margin-top:8px;font-size:13px;border-radius:10px;padding:1px 10px;background:#f1e6da;color:var(--cut)}
 </style>
 <section id="mat" class="sec" role="tabpanel" aria-labelledby="t-mat" hidden>
 <h2>المقرّرات</h2>
@@ -175,7 +174,7 @@ function renderCal(){
   h+=(x||ex)?'<button class="'+cl+'" data-k="'+k+'" aria-label="'+lab+'">'+AR(d)+dot+'</button>':'<div class="'+cl+'">'+AR(d)+'</div>'}
  document.getElementById('grid').innerHTML=h;
  const x=byK[sel],ex=EXAMS[sel],el=document.getElementById('selDay');
- el.innerHTML='<div class="k">'+fmt(pd(sel))+'</div>'+(x?taskHTML(x.t):ex?'<div style="font-weight:700;color:var(--cu)">'+ex+'</div>':'<div>'+(pd(sel).getDay()===5?'يوم راحة':'لا مقرّر في هذا اليوم')+'</div>');
+ el.innerHTML='<div class="k">'+fmt(pd(sel))+'</div>'+(x?taskHTML(x.t):ex?'<div style="font-weight:700;color:var(--cut)">'+ex+'</div>':'<div>'+(pd(sel).getDay()===5?'يوم راحة':'لا مقرّر في هذا اليوم')+'</div>');
 }
 document.getElementById('legend').innerHTML=MATS.map(m=>'<span><i style="background:'+m.c+'"></i>'+m.t+'</span>').join('')+'<span><i style="background:var(--cu);border-radius:2px"></i>امتحان</span>';
 document.getElementById('grid').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;sel=b.dataset.k;renderCal()});
@@ -197,7 +196,7 @@ function renderToday(){
  document.getElementById('today').innerHTML='<div class="k">'+k+'</div><div class="big">'+big+'</div><div class="bar" role="progressbar" aria-valuenow="'+p+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+p+'%"></i></div><div class="prog"><span>تقدّمك في الخطة</span><span>'+AR(n)+' من '+AR(days.length)+' يومًا</span></div>';
 }
 function renderEx(){for(const e of document.querySelectorAll('[data-cd]')){const d=Math.round((pd(e.dataset.cd)-pd(todayK))/864e5);e.textContent=d>0?'بعد '+AR(d)+' يومًا':d===0?'اليوم':''}}
-function renderMats(){document.getElementById('mats').innerHTML=MATS.map(m=>{const c=days.filter(x=>x.t.m===m.id),n=c.filter(x=>done[x.t.id]).length;return '<div class="mt"><h3><i style="display:inline-block;width:10px;height:10px;border-radius:5px;background:'+m.c+';margin-inline-end:8px"></i>'+m.t+'</h3><div class="by">'+m.by+'</div><span class="w">'+m.w+'</span><span class="w" style="margin-inline-start:6px;color:var(--gr)">'+AR(n)+'/'+AR(c.length)+' منجز</span>'+(m.u?'<div style="margin-top:8px"><a href="'+m.u+'" target="_blank" rel="noopener" style="color:var(--cu)">فتح المادة</a></div>':'')+'</div>'}).join('')}
+function renderMats(){document.getElementById('mats').innerHTML=MATS.map(m=>{const c=days.filter(x=>x.t.m===m.id),n=c.filter(x=>done[x.t.id]).length;return '<div class="mt"><h3><i style="display:inline-block;width:10px;height:10px;border-radius:5px;background:'+m.c+';margin-inline-end:8px"></i>'+m.t+'</h3><div class="by">'+m.by+'</div><span class="w">'+m.w+'</span><span class="w" style="margin-inline-start:6px;color:var(--grt)">'+AR(n)+'/'+AR(c.length)+' منجز</span>'+(m.u?'<div style="margin-top:8px"><a href="'+m.u+'" target="_blank" rel="noopener" style="color:var(--cut)">فتح المادة</a></div>':'')+'</div>'}).join('')}
 function all(){renderWeeks();renderToday();renderCal();renderMats()}
 document.body.addEventListener('change',e=>{const id=e.target.dataset&&e.target.dataset.id;if(!id)return;if(e.target.checked)done[id]=1;else delete done[id];save();all()});
 const tabs=[...document.querySelectorAll('[role=tab]')];
